@@ -33,7 +33,7 @@
                 <h2>Harmony in the Wild</h2>
 
                 <p><strong>Description:</strong> During a magical open-world adventure, you learn abilities from animal friends and glide, swim and leap across diverse landscapes uncovering the mystery of dying nature. As you progress, storybook pages turn, revealing your destiny.</p>
-                <p><strong>Role:</strong> Programming & design of game systems</p>
+                <p><strong>Role:</strong> Programming and design of game systems</p>
 
                 <div class="skills">
                     <span class="skill-tag">Unity</span>
@@ -48,16 +48,51 @@
                         <p>Harmony in the Wild is an open-world adventure where you play as a magical fox. You learn abilities from animal friends — gliding, swimming, smashing rocks, and more — as you uncover the story of a dying world brought back to life.</p>
 
                         <h2>My Role</h2>
-                        <p>I worked on designing and programming the core game systems: movement mechanics, environmental interactions, and ability unlocking. A big focus was on seamless traversal and narrative integration.</p>
+                        <p>As the Lead Programmer of the team, I worked on designing and programming the core game systems: movement mechanics, environmental interactions, and ability unlocking. A big focus was on seamless traversal and narrative integration. </p>
+                        <p>Along with these, a big part of my job was to manage the tech team, schedule tasks, and write documentation for the created systems. </p>
 
                         <h2>Sample Code</h2>
-                        <pre><code>
-// Example code snippet
-void ExplodeMelon() {
-    Instantiate(explosionEffect, transform.position, Quaternion.identity);
-    DealAreaDamage();
+    <pre><code>
+private void MovePlayer() {
+float speed = 0f;
+float modifier = 1f;
+bool isSnowDiveUnlocked = AbilityManager.Instance.IsAbilityUnlocked(Ability.SnowDiving);
+
+SetMovementSpeed(ref speed, ref modifier, isSnowDiveUnlocked);
+
+Rb.useGravity = !IsOnSlope;
+
+//On slope
+if (IsOnSlope && !ExitingSlope) {
+
+Rb.AddForce(GetSlopeMoveDirection() * (MoveSpeed * 20f), ForceMode.Force);
+}
+
+if (Rb.velocity.y > 0 && !ChargeJumping.Instance.IsChargingJump) {
+
+Rb.AddForce(Vector3.down * 80f, ForceMode.Force);
+}
+
+//turn gravity off when on slope
+if (IsOnSlope && !IsGrounded) {
+
+Rb.useGravity = true;
+}
+
+else {
+
+Rb.useGravity = !IsOnSlope;
+}
+
+}
+
+Rb.AddForce(_moveDirection.normalized * (speed * 10f * modifier), ForceMode.Force);
+
+playerAnimator.UpMove = Rb.velocity.y;
+
 }
     </code></pre>
+                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie" target="_blank" class="checkout-button">More on GitHub</a></p>
                     </div>
                 </div>
             </div>
@@ -79,7 +114,7 @@ void ExplodeMelon() {
         <div class="project-flex">
             <div class="project-text">
         <h2>Lunchbox</h2>
-        <p><strong>Description:</strong> A rogue like game about a child that hates vegetables and he destroys them with fruit and other interesting weapons with the guidance of a potato who hates other type of vegetables (because potatoes are the superior vegetables).</p>
+        <p><strong>Description:</strong> A roguelike game about a child that hates vegetables and he destroys them with fruit and other interesting weapons with the guidance of a potato who hates other type of vegetables (because potatoes are the superior vegetables).</p>
         <p><strong>Role:</strong> Gameplay programming, AI and design</p>
                 <div class="skills">
                     <span class="skill-tag">Unity</span>
@@ -105,6 +140,7 @@ void ExplodeMelon() {
     DealAreaDamage();
 }
     </code></pre>
+                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie" target="_blank" class="checkout-button">More on GitHub</a></p>
                     </div>
                 </div>
             </div>
@@ -125,7 +161,7 @@ void ExplodeMelon() {
         <div class="project-flex">
             <div class="project-text">
         <h2>Blessing of the Forest</h2>
-        <p><strong>Description:</strong> Our group created a roguelike game called Blessing of the Forest, set in a forest that has been invaded by cultists that summon demons. The main character is a sacrificed child that the spirits of the forest turn into a mushroom and bless with the powers of the forest to defeat the cultists and stop the destruction they are causing in the forest. The mood of the game is a combination of cute and creepy.</p>
+        <p><strong>Description:</strong> A roguelike game called Blessing of the Forest, set in a forest that has been invaded by cultists that summon demons. The main character is a sacrificed child that the spirits of the forest turn into a mushroom and bless with the powers of the forest to defeat the cultists and stop the destruction they are causing in the forest. The mood of the game is a combination of cute and creepy.</p>
         <p><strong>Role:</strong> Game Programming and Online programming</p>
                 <div class="skills">
                     <span class="skill-tag">Unity</span>
@@ -150,6 +186,7 @@ void ExplodeMelon() {
     DealAreaDamage();
 }
                         </code></pre>
+                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie" target="_blank" class="checkout-button">More on GitHub</a></p>
                     </div>
                 </div>
             </div>

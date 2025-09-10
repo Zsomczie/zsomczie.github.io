@@ -21,13 +21,38 @@
         <h2>My Role</h2>
         <p>I worked on designing and programming the core game systems: movement mechanics, environmental interactions, and ability unlocking. A big focus was on seamless traversal and narrative integration.</p>
 
-        <h2>Sample Code</h2>
+        <h2>Sample Code (FoxMovement.cs)</h2>
         <pre><code>
-// Example C# (Unity)
-void SmashRock(Rock rock) {
-    if (canSmash) {
-        rock.Destroy();
-        PlaySmashEffect();
+        private void MovePlayer() {
+        float speed = 0f;
+        float modifier = 1f;
+        bool isSnowDiveUnlocked = AbilityManager.Instance.IsAbilityUnlocked(Ability.SnowDiving);
+
+        SetMovementSpeed(ref speed, ref modifier, isSnowDiveUnlocked);
+
+        Rb.useGravity = !IsOnSlope;
+        //On slope
+        if (IsOnSlope && !ExitingSlope) {
+            Rb.AddForce(GetSlopeMoveDirection() * (MoveSpeed * 20f), ForceMode.Force);
+
+            if (Rb.velocity.y > 0 && !ChargeJumping.Instance.IsChargingJump) {
+                Rb.AddForce(Vector3.down * 80f, ForceMode.Force);
+            }
+
+            //turn gravity off when on slope
+            if (IsOnSlope && !IsGrounded) {
+                Rb.useGravity = true;
+            }
+
+            else {
+                Rb.useGravity = !IsOnSlope;
+            }
+        }
+
+        Rb.AddForce(_moveDirection.normalized * (speed * 10f * modifier), ForceMode.Force);
+
+        playerAnimator.UpMove = Rb.velocity.y;
+            }
     }
 }
     </code></pre>
