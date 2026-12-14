@@ -22,12 +22,12 @@
 <main>
     <div class="filter-buttons">
         <button onclick="filterProjects('all')">All</button>
-        <button onclick="filterProjects('Unity')">Unity</button>
-        <button onclick="filterProjects('Unreal')">Unreal Engine</button>
+        <button onclick="filterProjects('Professional')">Released Products</button>
+        <button onclick="filterProjects('Hobby')">Hobby / Customer Projects</button>
     </div>
     <p id="no-projects-message" style="display: none; text-align: center; margin-top: 2rem; color: var(--accent-color); font-weight: bold;">
     </p>
-    <section class="project" data-category="Unity">
+    <section class="project" data-category="Professional">
         <div class="project-flex">
             <div class="project-text">
                 <h2>Harmony in the Wild</h2>
@@ -110,7 +110,7 @@ playerAnimator.UpMove = Rb.velocity.y;
 
     </section>
 
-    <section class="project" data-category="Unity">
+    <section class="project" data-category="Professional">
         <div class="project-flex">
             <div class="project-text">
         <h2>Lunchbox</h2>
@@ -157,7 +157,7 @@ void ExplodeMelon() {
 
     </section>
 
-    <section class="project" data-category="Unity">
+    <section class="project" data-category="Professional">
         <div class="project-flex">
             <div class="project-text">
         <h2>Blessing of the Forest</h2>
@@ -201,6 +201,148 @@ void ExplodeMelon() {
                 <p class="checkout-paragraph"><a href="https://zsomczie.itch.io/blessing-of-the-forest" target="_blank" class="checkout-button">Play on itch.io</a></p>
             </div>
         </div>
+    </section>
+
+    <section class="project" data-category="Hobby">
+        <div class="project-flex">
+            <div class="project-text">
+                <h2>Beat Sword (VR)</h2>
+                <p><strong>Description:</strong> A solo VR hobby project made for the Cross Reality Course in JAMK. It is my own take on the famous rhythm game "Beat Saber", the player has cubes flying towards them, and they need to choose the correct way to score them. The player has 3 weapons, a sword, a hammer, and a gun. Each cube needs a different one.</p>
+                <p><strong>Role:</strong> Gameplay programming, design, testing</p>
+                <div class="skills">
+                    <span class="skill-tag">Unity</span>
+                    <span class="skill-tag">C#</span>
+                    <span class="skill-tag">Game Systems</span>
+                    <span class="skill-tag">Virtual Reality</span>
+                    <span class="skill-tag">Course work</span>
+                </div>
+
+                <div class="read-more-container">
+                    <button class="read-more-toggle">Read More</button>
+                    <div class="read-more-content">
+                        <h2>About the Game</h2>
+                        <p>Harmony in the Wild is an open-world adventure where you play as a magical fox. You learn abilities from animal friends — gliding, swimming, smashing rocks, and more — as you uncover the story of a dying world brought back to life.</p>
+
+                        <h2>My Role</h2>
+                        <p>I worked on designing and programming the core game systems: movement mechanics, environmental interactions, and ability unlocking. A big focus was on seamless traversal and narrative integration.</p>
+
+                        <h2>Sample Code</h2>
+                        <pre><code>
+// Example code snippet
+void ExplodeMelon() {
+    Instantiate(explosionEffect, transform.position, Quaternion.identity);
+    DealAreaDamage();
+}
+    </code></pre>
+                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie" target="_blank" class="checkout-button">More on GitHub</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-video">
+                <div class="video-wrapper">
+                    <iframe width="399" height="226" src="https://www.youtube.com/embed/memtkW8_1sU" title="Short Gameplay Video" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="checkout-paragraph"><a href="https://github.com/Zsomczie/MyFirstVRGame" target="_blank" class="checkout-button">Check out on Github</a></p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="project" data-category="Hobby">
+        <div class="project-flex">
+            <div class="project-text">
+                <h2>AR Museum Showcase</h2>
+                <p><strong>Description:</strong> A customer project for a museum showcase that was showcased in Aalto 2 museum in Jyväskylä during the winter of 2024. It is an AR project with multiple functionalities, a flower field, where the player can point the phone camera at the floor, and build their own flower field using premade assets. Another function was the 3D part, where the player can point the phone camera at a painting, which will showcase a fully rotatable 3D model of the painting.</p>
+                <p><strong>Role:</strong> Programming, AR functions, Design</p>
+                <div class="skills">
+                    <span class="skill-tag">Unity</span>
+                    <span class="skill-tag">C#</span>
+                    <span class="skill-tag">AR</span>
+                    <span class="skill-tag">Customer Project</span>
+                </div>
+
+                <div class="read-more-container">
+                    <button class="read-more-toggle">Read More</button>
+                    <div class="read-more-content">
+                        <h2>About the Game</h2>
+                        <p>Harmony in the Wild is an open-world adventure where you play as a magical fox. You learn abilities from animal friends — gliding, swimming, smashing rocks, and more — as you uncover the story of a dying world brought back to life.</p>
+
+                        <h2>My Role</h2>
+                        <p>I worked on designing and programming the core game systems: movement mechanics, environmental interactions, and ability unlocking. A big focus was on seamless traversal and narrative integration.</p>
+
+                        <h2>Sample Code</h2>
+                        <pre><code>
+// Example code snippet
+void ExplodeMelon() {
+    Instantiate(explosionEffect, transform.position, Quaternion.identity);
+    DealAreaDamage();
+}
+    </code></pre>
+                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie" target="_blank" class="checkout-button">More on GitHub</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-video">
+                <div class="video-wrapper">
+                    <iframe width="399" height="226" src="https://www.youtube.com/embed/memtkW8_1sU" title="Short Gameplay Video" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="checkout-paragraph"><a href="https://github.com/Zsomczie/MuseumProject" target="_blank" class="checkout-button">Check out on Github</a></p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="project" data-category="Hobby">
+        <div class="project-flex">
+            <div class="project-text">
+                <h2>AI Demo</h2>
+                <p><strong>Description:</strong> Demo project made for teaching the AI in Games course (2025) in JAMK. It showcases different uses of AI in Games, different Algorithms and designs entirely made by me, for the purpose of teaching the course.</p>
+                <p><strong>Role:</strong> Gameplay programming, AI and design</p>
+                <div class="skills">
+                    <span class="skill-tag">Unity</span>
+                    <span class="skill-tag">C#</span>
+                    <span class="skill-tag">Game Systems</span>
+                    <span class="skill-tag">AI</span>
+                </div>
+
+                <div class="read-more-container">
+                    <button class="read-more-toggle">Read More</button>
+                    <div class="read-more-content">
+                        <h2>About the Game</h2>
+                        <p>Harmony in the Wild is an open-world adventure where you play as a magical fox. You learn abilities from animal friends — gliding, swimming, smashing rocks, and more — as you uncover the story of a dying world brought back to life.</p>
+
+                        <h2>My Role</h2>
+                        <p>I worked on designing and programming the core game systems: movement mechanics, environmental interactions, and ability unlocking. A big focus was on seamless traversal and narrative integration.</p>
+
+                        <h2>Sample Code</h2>
+                        <pre><code>
+// Example code snippet
+void ExplodeMelon() {
+    Instantiate(explosionEffect, transform.position, Quaternion.identity);
+    DealAreaDamage();
+}
+    </code></pre>
+                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie" target="_blank" class="checkout-button">More on GitHub</a></p>
+                    </div>
+                </div>
+            </div>
+            <div class="project-video">
+                <div class="video-wrapper">
+                    <iframe width="399" height="226" src="https://www.youtube.com/embed/memtkW8_1sU" title="Short Gameplay Video" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="checkout-paragraph"><a href="https://github.com/Zsomczie/AI-in-games-2025" target="_blank" class="checkout-button">Check out on Github</a></p>
+            </div>
+        </div>
+
     </section>
 
 </main>
