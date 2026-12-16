@@ -99,6 +99,13 @@ main {
     flex: 1 1 400px;
 }
 
+.instagram-media {
+    width: 100% !important;
+    max-width: 450px !important;
+    min-width: 280px !important;
+    margin: 0 auto !important;
+}
+
 .video-wrapper {
     position: relative;
     padding-bottom: 56.25%;
