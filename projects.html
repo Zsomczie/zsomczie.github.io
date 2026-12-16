@@ -113,6 +113,100 @@ playerAnimator.UpMove = Rb.velocity.y;
     <section class="project" data-category="Professional">
         <div class="project-flex">
             <div class="project-text">
+                <h2>PIVOT!</h2>
+
+                <p><strong>Description:</strong> An online co-op game where your livelihood depends on how well your moving company can move valuable furniture. Team up to carry the sofa up the stairs and keep your financials only mildly tragic. Coordinate, communicate and cause chaos!</p>
+                <p><strong>Role:</strong> Online programming, Procedural Generation, Management</p>
+
+                <div class="skills">
+                    <span class="skill-tag">Unity</span>
+                    <span class="skill-tag">C#</span>
+                    <span class="skill-tag">Management</span>
+                    <span class="skill-tag">Procedural Generation</span>
+                    <span class="skill-tag">Multiplayer</span>
+                </div>
+                <div class="read-more-container">
+                    <button class="read-more-toggle">Read More</button>
+                    <div class="read-more-content">
+                        <h2>About the Game</h2>
+                        <p>PIVOT! is a first person co-op game, where up to 4 players run a barely functional moving company. The goal of the game is to deliver the furniture from the truck to the house each day, while damaging them as little as possible.</p>
+
+                        <h2>My Role</h2>
+                        <p>As the lead programmer of the team, I was responsible for managing the tech team and making sure assigned tasks were completed on time.</p>
+                        <p>I also worked on the Online code, Procedural generation, Movement, and different game systems from interactions to item grabbing.</p>
+
+                        <h2>Sample Code</h2>
+                        <pre><code>
+    public void AddPlayerMoney(ulong ID)
+    {
+        if (IsServer)
+        {
+            foreach (var i in PlayerMoneyDict.Keys)
+            {
+                Debug.Log("Player:" + ID);
+            }
+            Debug.Log("Money added to player:" + ID);
+            PlayerMoneyDict.Add(ID, 0f);
+        }
+    }
+
+    // Server updates the company money.
+    [ServerRpc(RequireOwnership = false)]
+    public void AddMoneyServerRpc(float furnitureMoney, float gigMoney, float threshold)
+    {
+        Debug.Log($"[FinanceManager] Starting the calculations.");
+
+        // save the amount of money you got from delivering the furniture and the basic gig money (if any)
+        TodaysFurnitureMoney.Value = Mathf.RoundToInt(furnitureMoney);
+
+        if(TodaysFurnitureMoney.Value < 0)
+        {
+            TodaysFurnitureMoney.Value = 0;
+        }
+
+        TodaysGigReward.Value = gigMoney;
+
+        // start counting the total value
+        TodaysTotalMoney.Value = gigMoney + furnitureMoney;
+
+        // reduce different company expenses
+        PayAmbulanceExpenses();
+
+        TodaysTotalMoney.Value = Mathf.RoundToInt(TodaysTotalMoney.Value);
+
+        // add/reduce random effect money changes
+        //CEOEvent currentCeoEvent = CEOEventSelector.Instance.GetCurrentCEOEvent();
+        //TodaysTotalMoney.Value += currentCeoEvent.MoneyEffect;
+
+        if(TodaysTotalMoney.Value < 0)
+        {
+            TodaysTotalMoney.Value = 0;
+        }
+
+        GameManager.Instance.DoThresholdComparison(TodaysTotalMoney.Value, threshold);
+    }
+    </code></pre>
+                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie" target="_blank" class="checkout-button">More on GitHub</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-video">
+                <div class="video-wrapper">
+                    <iframe width="892" height="502" src="https://www.youtube.com/embed/cn5TqH6H5wY"
+                                    title="Pivot! Demo Out Now on Steam!" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="checkout-paragraph"><a href="https://store.steampowered.com/app/4124400/PIVOT/" target="_blank" class="checkout-button">View on Steam</a></p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="project" data-category="Professional">
+        <div class="project-flex">
+            <div class="project-text">
         <h2>Lunchbox</h2>
         <p><strong>Description:</strong> A roguelike game about a child that hates vegetables and he destroys them with fruit and other interesting weapons with the guidance of a potato who hates other type of vegetables (because potatoes are the superior vegetables).</p>
         <p><strong>Role:</strong> Gameplay programming, AI and design</p>
@@ -127,26 +221,58 @@ playerAnimator.UpMove = Rb.velocity.y;
                     <button class="read-more-toggle">Read More</button>
                     <div class="read-more-content">
                         <h2>About the Game</h2>
-                        <p>Harmony in the Wild is an open-world adventure where you play as a magical fox. You learn abilities from animal friends — gliding, swimming, smashing rocks, and more — as you uncover the story of a dying world brought back to life.</p>
+                        <p>A Roguelike game where the player is able to find different weapons, use different cover, and defeat different opponents to progress to the next level. The game is inspired by "Enter the Gungeon" in essence. The game was made during a one week sprint of the "Software Engineering" Course in JAMK.</p>
 
                         <h2>My Role</h2>
-                        <p>I worked on designing and programming the core game systems: movement mechanics, environmental interactions, and ability unlocking. A big focus was on seamless traversal and narrative integration.</p>
+                        <p>I made the core game systems, movement, fighting and different weapons. I also took part in the designing process and showcasing of the game.</p>
 
                         <h2>Sample Code</h2>
                         <pre><code>
-// Example code snippet
-void ExplodeMelon() {
-    Instantiate(explosionEffect, transform.position, Quaternion.identity);
-    DealAreaDamage();
-}
+        if (shooting.equippedWeapon.weaponType=="beam")
+        {
+            sprite.SetCategoryAndLabel("AmmoTypes", "Lemon"+FlameAmmo());
+            gameObject.transform.localScale = new Vector3(1.2f, 1.2f, 1.2f);
+            velo = new Vector2(direction.x + offsetFlame(), direction.y + offsetFlame()).normalized*(speed-5f);
+            rb.velocity = velo;
+            fiery = true;
+            Destroy(gameObject, RandomDestroyTimeBeam());
+        }
+        else if (shooting.equippedWeapon.weaponType=="shotgun")
+        {
+            sprite.SetCategoryAndLabel("AmmoTypes", "Corn" + CornAmmo());
+            gameObject.transform.localScale = new Vector3(1.3f, 1.3f, 1.3f);
+            rb.velocity = new Vector2(direction.x + offsetshotgun(), direction.y
+                            + offsetshotgun()).normalized * randomizeSpeed();
+            Destroy(gameObject, RandomDestroyTimeShotgun());
+        }
+        else if (shooting.equippedWeapon.weaponName == "Fruitfly")
+        {
+
+            sprite.SetCategoryAndLabel("AmmoTypes", "Fruitfly" + FruitFlyAmmo());
+            fly.PlayOneShot(flyShoot);
+            fruitFly = true;
+            //rb.velocity = new Vector2(direction.x, direction.y).normalized * randomizeSpeed();
+            Destroy(gameObject, 3f);
+        }
+        else
+        {
+            sprite.SetCategoryAndLabel("AmmoTypes", shooting.equippedWeapon.weaponName);
+            rb.velocity = new Vector2(direction.x + offsetx(), direction.y + offsetx()).normalized * speed;
+            Destroy(gameObject, 3f);
+        }
+
+        float rot = Mathf.Atan2(rotation.y, rotation.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0, 0, rot + 90);
+
+    }
     </code></pre>
-                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie" target="_blank" class="checkout-button">More on GitHub</a></p>
+                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie/LunchBox" target="_blank" class="checkout-button">More on GitHub</a></p>
                     </div>
                 </div>
             </div>
             <div class="project-video">
                 <div class="video-wrapper">
-                    <iframe width="399" height="226" src="https://www.youtube.com/embed/memtkW8_1sU" title="Short Gameplay Video" frameborder="0"
+                    <iframe width="892" height="502" src="https://www.youtube.com/embed/memtkW8_1sU" title="Short Gameplay Video" frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                     </iframe>
@@ -173,26 +299,135 @@ void ExplodeMelon() {
                     <button class="read-more-toggle">Read More</button>
                     <div class="read-more-content">
                         <h2>About the Game</h2>
-                        <p>Harmony in the Wild is an open-world adventure where you play as a magical fox. You learn abilities from animal friends — gliding, swimming, smashing rocks, and more — as you uncover the story of a dying world brought back to life.</p>
+                        <p>A Binding of Isaac style roguelike game set in a gloomy forest with a nice atmosphere. The rooms are randomly generated, so each time the game is replayed the player gets a slightly altered experience.</p>
 
                         <h2>My Role</h2>
-                        <p>I worked on designing and programming the core game systems: movement mechanics, environmental interactions, and ability unlocking. A big focus was on seamless traversal and narrative integration.</p>
+                        <p>As a programmer, I worked mainly on the gameplay systems of the game like movement, shooting, taking damage, etc.</p>
 
                         <h2>Sample Code</h2>
                         <pre><code>
-// Example code snippet
-void ExplodeMelon() {
-    Instantiate(explosionEffect, transform.position, Quaternion.identity);
-    DealAreaDamage();
-}
+    void Update()
+    {
+        if (IsOwner)
+        {
+            if (Input.GetKeyDown(KeyCode.UpArrow))
+            {
+                int bully = Random.Range(1, 3);
+                if (bully == 1)
+                {
+                    Instantiate(Bullet, transform.position, Bullet.transform.rotation = posUp);
+                }
+                else
+                {
+                    Instantiate(Bullet2, transform.position, Bullet2.transform.rotation = posUp);
+                }
+
+            }
+
+            if (Input.GetKeyDown(KeyCode.DownArrow))
+            {
+
+                int bully = Random.Range(1, 3);
+                if (bully == 1)
+                {
+                    Instantiate(Bullet, transform.position, Bullet.transform.rotation = posDown);
+                }
+                else
+                {
+                    Instantiate(Bullet2, transform.position, Bullet2.transform.rotation = posDown);
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.RightArrow))
+            {
+                int bully = Random.Range(1, 3);
+                if (bully == 1)
+                {
+                    Instantiate(Bullet, transform.position, Bullet.transform.rotation = posRight);
+                }
+                else
+                {
+                    Instantiate(Bullet2, transform.position, Bullet2.transform.rotation = posRight);
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.LeftArrow))
+            {
+                int bully = Random.Range(1, 3);
+                if (bully == 1)
+                {
+                    Instantiate(Bullet, transform.position, Bullet.transform.rotation = posLeft);
+                }
+                else
+                {
+                    Instantiate(Bullet2, transform.position, Bullet2.transform.rotation = posLeft);
+                }
+            }
+        }
+        else
+        {
+            if (Input.GetKeyDown(KeyCode.UpArrow))
+            {
+                int bully = Random.Range(1, 3);
+                if (bully == 1)
+                {
+                    Instantiate(Bullet, transform.position, Bullet.transform.rotation = posUp);
+                }
+                else
+                {
+                    Instantiate(Bullet2, transform.position, Bullet2.transform.rotation = posUp);
+                }
+
+            }
+
+            if (Input.GetKeyDown(KeyCode.DownArrow))
+            {
+
+                int bully = Random.Range(1, 3);
+                if (bully == 1)
+                {
+                    Instantiate(Bullet, transform.position, Bullet.transform.rotation = posDown);
+                }
+                else
+                {
+                    Instantiate(Bullet2, transform.position, Bullet2.transform.rotation = posDown);
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.RightArrow))
+            {
+                int bully = Random.Range(1, 3);
+                if (bully == 1)
+                {
+                    Instantiate(Bullet, transform.position, Bullet.transform.rotation = posRight);
+                }
+                else
+                {
+                    Instantiate(Bullet2, transform.position, Bullet2.transform.rotation = posRight);
+                }
+            }
+
+            if (Input.GetKeyDown(KeyCode.LeftArrow))
+            {
+                int bully = Random.Range(1, 3);
+                if (bully == 1)
+                {
+                    Instantiate(Bullet, transform.position, Bullet.transform.rotation = posLeft);
+                }
+                else
+                {
+                    Instantiate(Bullet2, transform.position, Bullet2.transform.rotation = posLeft);
+                }
+            }
+        }
                         </code></pre>
-                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie" target="_blank" class="checkout-button">More on GitHub</a></p>
+                        <p style ="margin-top: 2rem;"><a href="https://github.com/veerasuominen/GamePrototype2022" target="_blank" class="checkout-button">More on GitHub</a></p>
                     </div>
                 </div>
             </div>
             <div class="project-video">
                 <div class="video-wrapper">
-                    <iframe width="347" height="195" src="https://www.youtube.com/embed/C8Aaefwccn8" title="Blessing of the Forest Gameplay Trailer" frameborder="0"
+                    <iframe width="892" height="502" src="https://www.youtube.com/embed/C8Aaefwccn8" title="Blessing of the Forest Gameplay Trailer" frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
 
@@ -221,29 +456,78 @@ void ExplodeMelon() {
                     <button class="read-more-toggle">Read More</button>
                     <div class="read-more-content">
                         <h2>About the Game</h2>
-                        <p>Harmony in the Wild is an open-world adventure where you play as a magical fox. You learn abilities from animal friends — gliding, swimming, smashing rocks, and more — as you uncover the story of a dying world brought back to life.</p>
+                        <p>Made for the Cross reality course, it was made following a project plan that I had written earlier. The final report about the project can also be found in project files, so feel free to read more about the project there. :)</p>
 
                         <h2>My Role</h2>
-                        <p>I worked on designing and programming the core game systems: movement mechanics, environmental interactions, and ability unlocking. A big focus was on seamless traversal and narrative integration.</p>
+                        <p>This is a solo project, so everything that is included was made by me. There different game mechanics, like weapon switching, slicing, hammering, shooting, and scoring system.</p>
 
                         <h2>Sample Code</h2>
                         <pre><code>
-// Example code snippet
-void ExplodeMelon() {
-    Instantiate(explosionEffect, transform.position, Quaternion.identity);
-    DealAreaDamage();
-}
+    //switching between weapons
+    public void OnSwitchSword()
+    {
+        sword.SetActive(true);
+        hammer.SetActive(false);
+        gun.SetActive(false);
+    }
+    public void OnSwitchHammer()
+    {
+        Debug.Log("hi");
+        hammer.SetActive(true);
+        sword.SetActive(false);
+        gun.SetActive(false);
+    }
+    public void OnSwitchGun()
+    {
+        gun.SetActive(true);
+        sword.SetActive(false);
+        hammer.SetActive(false);
+    }
+    //developer tool: spawning different cubes with buttons
+    public void OnSpawnHammerCube()
+    {
+
+        Instantiate(hammerCube, new Vector3(0, 0.5f, 24), generateRotation());
+    }
+    public void OnSpawnSwordCube()
+    {
+        Instantiate(swordCube, new Vector3(0, 0.5f, 24), generateRotation());
+    }
+    //method to generate random rotation for the cubes
+    public Quaternion generateRotation()
+    {
+        int cubeRotation = Random.Range(0, 4);
+        if (cubeRotation == 0)
+        {
+            Quaternion fixRotation = Quaternion.Euler(0, 0, 0);
+            return fixRotation;
+        }
+        if (cubeRotation == 1)
+        {
+            Quaternion fixRotation = Quaternion.Euler(0, 0, 90);
+            return fixRotation;
+        }
+        if (cubeRotation == 2)
+        {
+            Quaternion fixRotation = Quaternion.Euler(0, 0, 180);
+            return fixRotation;
+        }
+        else
+        {
+            Quaternion fixRotation = Quaternion.Euler(0, 0, 270);
+            return fixRotation;
+        }
+
     </code></pre>
-                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie" target="_blank" class="checkout-button">More on GitHub</a></p>
+                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie/MyFirstVRGame" target="_blank" class="checkout-button">More on GitHub</a></p>
                     </div>
                 </div>
             </div>
             <div class="project-video">
                 <div class="video-wrapper">
-                    <iframe width="399" height="226" src="https://www.youtube.com/embed/memtkW8_1sU" title="Short Gameplay Video" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
+                    <iframe width="892" height="502" src="https://www.youtube.com/embed/RW1DrGC9pUU"
+                            title="Beat Sword portfolio" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <p class="checkout-paragraph"><a href="https://github.com/Zsomczie/MyFirstVRGame" target="_blank" class="checkout-button">Check out on Github</a></p>
             </div>
@@ -268,26 +552,104 @@ void ExplodeMelon() {
                     <button class="read-more-toggle">Read More</button>
                     <div class="read-more-content">
                         <h2>About the Game</h2>
-                        <p>Harmony in the Wild is an open-world adventure where you play as a magical fox. You learn abilities from animal friends — gliding, swimming, smashing rocks, and more — as you uncover the story of a dying world brought back to life.</p>
+                        <p>This project was created to be showcased in Aalto2 Museum in Jyväskylä during the winter of 2024. It is entirely an AR project and can be tested on any AR compatible smartphone.</p>
 
                         <h2>My Role</h2>
-                        <p>I worked on designing and programming the core game systems: movement mechanics, environmental interactions, and ability unlocking. A big focus was on seamless traversal and narrative integration.</p>
+                        <p>Everything in the project except the art was made by me, I learned a lot about AR functionalities and use cases during the development of this project.</p>
 
                         <h2>Sample Code</h2>
                         <pre><code>
-// Example code snippet
-void ExplodeMelon() {
-    Instantiate(explosionEffect, transform.position, Quaternion.identity);
-    DealAreaDamage();
-}
+    private void OnTrackedImagesChanged(ARTrackedImagesChangedEventArgs eventArgs)
+    {
+        foreach (var trackedimage in eventArgs.added)
+        {
+            //if (!trackedimage.referenceImage.name.Contains("Scene"))
+            //{
+                foreach (var ARPrefab in ArPrefabs)
+                {
+                    if (trackedimage.referenceImage.name == ARPrefab.name &&
+                            trackedimage.referenceImage.name.Contains("Painting"))
+                    {
+                        var newPrefab = Instantiate(ARPrefab, trackedimage.transform);
+                        ArObjects.Add(new ArObject(newPrefab, true,true));
+                    }
+                    else if (trackedimage.referenceImage.name == ARPrefab.name &&
+                            !trackedimage.referenceImage.name.Contains("Painting"))
+                    {
+                        var newPrefab = Instantiate(ARPrefab, trackedimage.transform);
+                    var permanentNewPrefab = Instantiate(ARPrefab, newPrefab.transform);
+                    ArObjects.Add(new ArObject(newPrefab, true, false));
+                    }
+                }
+            //}
+            //else
+            //{
+            //    foreach (var scene in scenes)
+            //    {
+            //        if (trackedimage.referenceImage.name.Contains(scene))
+            //        {
+            //            SceneManager.LoadSceneAsync(scene,LoadSceneMode.Additive);
+            //        }
+            //    }
+            //}
+
+        }
+        foreach (var trackedimage in eventArgs.updated)
+        {
+            isItTracked = (trackedimage.trackingState == TrackingState.Tracking);
+            foreach (var arObject in ArObjects)
+            {
+                //if (!trackedimage.referenceImage.name.Contains("Scene"))
+                //{
+                if (arObject.obj.name.Contains(trackedimage.referenceImage.name))
+                {
+                    if (isItTracked && !arObject.isPainting)
+                    {
+                        if (trackedimage.transform.GetChild(0).childCount > 0)
+                        {
+                            arObject.obj.SetActive(true);
+                        }
+
+                    }
+                    //else if (!isItTracked && !arObject.isPainting)
+                    //{
+                    //    if (trackedimage.transform.GetChild(0).childCount>0)
+                    //    {
+                    //        var permanent = Instantiate(arObject.obj,
+                            arObject.obj.transform.position, arObject.obj.transform.rotation);
+                    //        permanent.transform.SetParent(null);
+                    //        permanent.transform.position=arObject.obj.transform.position;
+                    //    }
+                    //    //arObject.obj.transform.localScale = new Vector3(0, 0, 0);
+                    //    //int i = ArObjects.IndexOf(arObject);
+
+                    //}
+                    else if (isItTracked && arObject.isPainting)
+                    {
+                        if (!hasbeenreset)
+                        {
+                            //arObject.obj.transform.localScale = new Vector3(0.3f, 0.3f, 0.3f);
+                            hasbeenreset = true;
+                        }
+                        arObject.obj.SetActive(true);
+                    }
+                    else if (!isItTracked && arObject.isPainting)
+                    {
+                        arObject.obj.SetActive(false);
+                        hasbeenreset = false;
+                    }
+
+                }
+            }
+        }
     </code></pre>
-                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie" target="_blank" class="checkout-button">More on GitHub</a></p>
+                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie/MuseumProject" target="_blank" class="checkout-button">More on GitHub</a></p>
                     </div>
                 </div>
             </div>
             <div class="project-video">
                 <div class="video-wrapper">
-                    <iframe width="399" height="226" src="https://www.youtube.com/embed/memtkW8_1sU" title="Short Gameplay Video" frameborder="0"
+                    <iframe width="892" height="502" src="https://www.youtube.com/embed/memtkW8_1sU" title="Short Gameplay Video" frameborder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                     </iframe>
@@ -315,29 +677,45 @@ void ExplodeMelon() {
                     <button class="read-more-toggle">Read More</button>
                     <div class="read-more-content">
                         <h2>About the Game</h2>
-                        <p>Harmony in the Wild is an open-world adventure where you play as a magical fox. You learn abilities from animal friends — gliding, swimming, smashing rocks, and more — as you uncover the story of a dying world brought back to life.</p>
+                        <p>Consists of multiple demo scenes, showcasing different use cases of AI, including different pathfinding algorithms, Navigation, Finite State Machine, Behaviour tree, etc.</p>
 
                         <h2>My Role</h2>
-                        <p>I worked on designing and programming the core game systems: movement mechanics, environmental interactions, and ability unlocking. A big focus was on seamless traversal and narrative integration.</p>
+                        <p>I made these different scenarios to showcase the usage of AI to the students of the AI in Games course in practice.</p>
 
                         <h2>Sample Code</h2>
                         <pre><code>
-// Example code snippet
-void ExplodeMelon() {
-    Instantiate(explosionEffect, transform.position, Quaternion.identity);
-    DealAreaDamage();
-}
+    private void Start()
+    {
+        AIAgent = gameObject.transform;
+        for (int i = 0; i < waypointObject.transform.childCount; i++)
+        {
+            wayPoints.Add(waypointObject.transform.GetChild(i).gameObject);
+        }
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (index < wayPoints.Count)
+        {
+            MoveTowardsWaypoint();
+        }
+    }
+
+    private void MoveTowardsWaypoint()
+    {
+        transform.LookAt(wayPoints[index].transform);
+        transform.Translate(Vector3.forward * (10f * Time.deltaTime));
+        Debug.DrawLine(AIAgent.position, wayPoints[index].transform.position, Color.green);
+    }
     </code></pre>
-                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie" target="_blank" class="checkout-button">More on GitHub</a></p>
+                        <p style ="margin-top: 2rem;"><a href="https://github.com/Zsomczie/AI-in-games-2025" target="_blank" class="checkout-button">More on GitHub</a></p>
                     </div>
                 </div>
             </div>
             <div class="project-video">
                 <div class="video-wrapper">
-                    <iframe width="399" height="226" src="https://www.youtube.com/embed/memtkW8_1sU" title="Short Gameplay Video" frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                    </iframe>
+                    <iframe width="892" height="502" src="https://www.youtube.com/embed/nevzFYCo41I" title="AI Portfolio" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
                 <p class="checkout-paragraph"><a href="https://github.com/Zsomczie/AI-in-games-2025" target="_blank" class="checkout-button">Check out on Github</a></p>
             </div>
